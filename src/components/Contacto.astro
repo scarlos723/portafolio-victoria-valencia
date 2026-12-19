@@ -1,0 +1,126 @@
+---
+import { perfil } from '../data/perfil';
+
+const anio = new Date().getFullYear();
+---
+
+<section id="contacto" class="section section--dark contacto" aria-labelledby="contacto-title">
+  <div class="container">
+    <p class="mono label" data-reveal="fade"><span class="num">05</span> / Contacto</p>
+    <h2 id="contacto-title" data-reveal style="--delay: 100ms">¿Tienes una carga <em>por mover?</em></h2>
+    <p class="sub" data-reveal style="--delay: 250ms">
+      Cuéntame qué mueves, desde dónde y hacia dónde. Te respondo con una cotización clara, pensada para tu embarque.
+    </p>
+    <div class="actions" data-reveal style="--delay: 350ms">
+      <a href={`mailto:${perfil.email}`} class="btn btn--light">Escríbeme</a>
+      {perfil.linkedin && <a href={perfil.linkedin} class="btn btn--outline">LinkedIn</a>}
+      {perfil.cv && <a href={perfil.cv} class="btn btn--outline" download>Descargar CV</a>}
+    </div>
+    <dl class="datos" data-reveal style="--delay: 150ms">
+      <div>
+        <dt class="mono">Correo</dt>
+        <dd><a href={`mailto:${perfil.email}`}>{perfil.email}</a></dd>
+      </div>
+      <div>
+        <dt class="mono">Teléfono</dt>
+        <dd>{perfil.telefono}</dd>
+      </div>
+      <div>
+        <dt class="mono">Base</dt>
+        <dd>{perfil.ubicacion}</dd>
+      </div>
+    </dl>
+  </div>
+  <footer class="container footer">
+    <p class="mono">© {anio} {perfil.nombre} {perfil.apellido}</p>
+    <p class="mono">{perfil.palabras.join(' · ')}</p>
+  </footer>
+</section>
+
+<style>
+  .contacto {
+    padding-bottom: var(--s-5);
+  }
+
+  .label {
+    color: #a9a59d;
+    margin-bottom: var(--s-4);
+  }
+
+  .num {
+    color: var(--oxide-light);
+  }
+
+  h2 {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--oxide-light);
+  }
+
+  .sub {
+    color: #c9c5bd;
+    max-width: 46ch;
+    margin-top: var(--s-5);
+    font-size: 1.125rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+
+  .btn--light {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
+  .btn--light:hover {
+    background: var(--oxide-light);
+    border-color: var(--oxide-light);
+  }
+
+  .btn--outline:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--s-4);
+    margin: var(--s-7) 0 0;
+    padding-top: var(--s-4);
+    border-top: 1px solid #3a3936;
+  }
+
+  dt {
+    color: #a9a59d;
+    font-size: 0.6875rem;
+    margin-bottom: var(--s-1);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px solid #3a3936;
+    color: #a9a59d;
+  }
+</style>

@@ -1,0 +1,254 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { piezaDestacada as caso, metodo } from '../data/perfil';
+---
+
+<section class="section" aria-labelledby="caso">
+  <div class="container">
+    <SectionHeading numero="04" etiqueta="Caso destacado" titulo="Una tarifa, <em>hecha a medida</em>" id="caso" />
+
+    <div class="grid">
+      <div class="texto">
+        <p class="bajada" data-reveal>{caso.bajada}</p>
+        <ol class="metodo">
+          {
+            metodo.map((m, i) => (
+              <li data-reveal style={`--delay: ${i * 120}ms`}>
+                <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{m.paso}</h3>
+                  <p>{m.texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <figure class="hoja" aria-label="Ejemplo de hoja de tarifa personalizada" data-reveal style="--delay: 150ms">
+        <div class="hoja-head">
+          <p class="mono">Hoja de tarifa</p>
+          <p class="mono">N.º VV-0001</p>
+        </div>
+        <div class="ruta">
+          <div>
+            <p class="mono k">Origen</p>
+            <p class="v">{caso.ruta.origen}</p>
+          </div>
+          <div class="linea" aria-hidden="true">
+            <span></span>
+            <p class="mono">{caso.ruta.modalidad}</p>
+          </div>
+          <div class="right">
+            <p class="mono k">Destino</p>
+            <p class="v">{caso.ruta.destino}</p>
+          </div>
+        </div>
+        <table>
+          <caption class="visually-hidden">Conceptos de la tarifa</caption>
+          <thead>
+            <tr>
+              <th class="mono" scope="col">Concepto</th>
+              <th class="mono" scope="col">Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              caso.conceptos.map((c) => (
+                <tr>
+                  <td>{c}</td>
+                  <td class="mono">—</td>
+                </tr>
+              ))
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total personalizado</th>
+              <td class="mono">—</td>
+            </tr>
+          </tfoot>
+        </table>
+        <figcaption>
+          <p class="mono k">Resultado</p>
+          <p>{caso.resultado}</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--s-7);
+      align-items: start;
+    }
+  }
+
+  .bajada {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    line-height: 1.3;
+  }
+
+  .metodo {
+    list-style: none;
+    margin: var(--s-5) 0 0;
+    padding: 0;
+  }
+
+  .metodo li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .n {
+    color: var(--oxide);
+    padding-top: 6px;
+  }
+
+  .metodo h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--s-1);
+  }
+
+  .metodo p {
+    color: var(--steel);
+  }
+
+  .hoja {
+    margin: 0;
+    background: #fbfaf7;
+    border: 1px solid var(--ink);
+    box-shadow: 12px 12px 0 var(--concrete);
+  }
+
+  .hoja-head {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--s-3) var(--s-4);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .ruta {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-3);
+    align-items: center;
+    padding: var(--s-5) var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .k {
+    color: var(--steel);
+    font-size: 0.6875rem;
+  }
+
+  .v {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .linea {
+    position: relative;
+    text-align: center;
+  }
+
+  .linea span {
+    display: block;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px);
+    margin-bottom: var(--s-2);
+  }
+
+  .linea::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    background: var(--oxide);
+    border-radius: 50%;
+  }
+
+  /* La ruta se «traza» cuando la hoja aparece */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hoja .linea span {
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.7s;
+    }
+
+    :global(.js) .hoja .linea::after {
+      opacity: 0;
+      transition: opacity 0.4s ease 2s;
+    }
+
+    :global(.js) .hoja:global(.is-visible) .linea span {
+      transform: none;
+    }
+
+    :global(.js) .hoja:global(.is-visible) .linea::after {
+      opacity: 1;
+    }
+  }
+
+  .linea p {
+    color: var(--oxide);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 12px var(--s-4);
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  thead th {
+    color: var(--steel);
+    font-size: 0.6875rem;
+    font-weight: 400;
+  }
+
+  th:last-child,
+  td:last-child {
+    text-align: right;
+  }
+
+  tfoot th,
+  tfoot td {
+    font-weight: 600;
+    border-bottom: 1px solid var(--ink);
+    border-top: 1px solid var(--ink);
+  }
+
+  tfoot td {
+    color: var(--oxide);
+  }
+
+  figcaption {
+    padding: var(--s-4);
+    display: grid;
+    gap: var(--s-1);
+  }
+</style>

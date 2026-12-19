@@ -1,0 +1,191 @@
+---
+import { perfil } from '../data/perfil';
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="container grid">
+    <div class="main">
+      <p class="mono kicker" data-reveal="fade">
+        {perfil.palabras.map((p, i) => <span>{i > 0 && <span class="sep">·</span>}{p}</span>)}
+      </p>
+      <h1 id="hero-title">
+        <span class="line" data-reveal style="--delay: 100ms">{perfil.nombre}</span>
+        <em class="line" data-reveal style="--delay: 250ms">{perfil.apellido}</em>
+      </h1>
+      <p class="lema" data-reveal style="--delay: 450ms">{perfil.lema}</p>
+      <p class="intro" data-reveal style="--delay: 550ms">{perfil.intro}</p>
+      <div class="actions" data-reveal style="--delay: 650ms">
+        <a href="#contacto" class="btn btn--solid">Solicitar una tarifa</a>
+        <a href="#caso" class="btn btn--ghost">Ver cómo trabajo</a>
+      </div>
+    </div>
+
+    <aside class="ficha" aria-label="Ficha profesional" data-reveal style="--delay: 800ms">
+      <p class="mono ficha-head"><span>Ficha</span><span>Ref. VV-001</span></p>
+      <dl>
+        <div>
+          <dt class="mono">Especialidad</dt>
+          <dd>Tarifas de flete internacional</dd>
+        </div>
+        <div>
+          <dt class="mono">Corredores</dt>
+          <dd class="corredores">
+            {perfil.corredores.map((c, i) => <span>{i > 0 && <span class="arrow" aria-hidden="true">⇄</span>}{c}</span>)}
+          </dd>
+        </div>
+        <div>
+          <dt class="mono">Modalidades</dt>
+          <dd>{perfil.modalidades.join(' · ')}</dd>
+        </div>
+        <div>
+          <dt class="mono">Enfoque</dt>
+          <dd>Atención personalizada</dd>
+        </div>
+        <div>
+          <dt class="mono">Base</dt>
+          <dd>{perfil.ubicacion}</dd>
+        </div>
+        <div>
+          <dt class="mono">Estado</dt>
+          <dd>
+            <span class="dot" aria-hidden="true"></span>
+            {perfil.disponible ? 'Disponible para nuevos proyectos' : 'Agenda completa'}
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(var(--s-6), 9vw, var(--s-8)) clamp(var(--s-6), 8vw, var(--s-7));
+  }
+
+  /* Con scroll por secciones la portada debe caber en una pantalla */
+  @media (min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    .hero {
+      padding-block: var(--s-5);
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+    align-items: end;
+  }
+
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+  }
+
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    color: var(--steel);
+    margin-bottom: var(--s-4);
+  }
+
+  .sep {
+    color: var(--oxide);
+    margin-right: var(--s-2);
+  }
+
+  h1 {
+    font-size: clamp(3.75rem, min(13vw, 17svh), 10.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .line {
+    display: block;
+  }
+
+  h1 em {
+    font-style: italic;
+    padding-left: clamp(0px, 8vw, 1.1em);
+  }
+
+  .lema {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
+    line-height: 1.25;
+    margin-top: clamp(var(--s-4), 3svh, var(--s-5));
+    max-width: 26ch;
+  }
+
+  .intro {
+    color: var(--steel);
+    max-width: 52ch;
+    margin-top: var(--s-4);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+
+  .ficha {
+    border: 1px solid var(--ink);
+    background: var(--concrete);
+  }
+
+  .ficha-head {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--s-3);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    padding: 12px var(--s-3);
+    border-top: 1px solid var(--line);
+  }
+
+  dl > div:first-child {
+    border-top: none;
+  }
+
+  dt {
+    color: var(--steel);
+    font-size: 0.6875rem;
+    margin-bottom: var(--s-1);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .corredores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .arrow {
+    color: var(--oxide);
+    margin-right: var(--s-2);
+  }
+
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--oxide);
+    margin-right: var(--s-2);
+    vertical-align: middle;
+  }
+</style>

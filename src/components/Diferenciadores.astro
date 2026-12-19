@@ -1,0 +1,56 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { diferenciadores } from '../data/perfil';
+---
+
+<section class="section diferencial" aria-labelledby="diferencial">
+  <div class="container">
+    <SectionHeading numero="03" etiqueta="Diferencial" titulo="El detalle es <em>la diferencia</em>" id="diferencial" />
+    <div class="cards">
+      {
+        diferenciadores.map((d, i) => (
+          <article data-reveal style={`--delay: ${i * 140}ms`}>
+            <p class="mono idx">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{d.titulo}</h3>
+            <p>{d.texto}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .diferencial {
+    background: var(--concrete);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+  }
+
+  article {
+    padding: var(--s-5) var(--s-4);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+
+  .idx {
+    color: var(--oxide);
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    font-style: italic;
+  }
+
+  article p:last-child {
+    color: var(--steel);
+  }
+</style>

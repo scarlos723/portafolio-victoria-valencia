@@ -1,0 +1,65 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { experiencia } from '../data/perfil';
+---
+
+<section class="section" aria-labelledby="experiencia">
+  <div class="container">
+    <SectionHeading numero="02" etiqueta="Experiencia" titulo="Una trayectoria <em>con rumbo</em>" id="experiencia" />
+    <ol class="timeline">
+      {
+        experiencia.map((e, i) => (
+          <li data-reveal style={`--delay: ${i * 100}ms`}>
+            <p class="mono periodo">{e.periodo}</p>
+            <div>
+              <h3>{e.cargo}</h3>
+              <p class="mono empresa">{e.empresa}</p>
+            </div>
+            <p class="desc">{e.descripcion}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  li {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 860px) {
+    li {
+      grid-template-columns: 3fr 4fr 5fr;
+      gap: var(--s-5);
+      align-items: baseline;
+    }
+  }
+
+  .periodo {
+    color: var(--oxide);
+  }
+
+  h3 {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  }
+
+  .empresa {
+    color: var(--steel);
+    margin-top: var(--s-2);
+  }
+
+  .desc {
+    color: var(--steel);
+  }
+</style>

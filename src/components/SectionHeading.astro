@@ -1,0 +1,53 @@
+---
+interface Props {
+  numero: string;
+  etiqueta: string;
+  titulo: string;
+  id: string;
+}
+
+const { numero, etiqueta, titulo, id } = Astro.props;
+---
+
+<header class="heading" data-reveal>
+  <p class="mono label">
+    <span class="num">{numero}</span> / {etiqueta}
+  </p>
+  <h2 id={id} set:html={titulo} />
+</header>
+
+<style>
+  .heading {
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: clamp(var(--s-5), 6vw, var(--s-7));
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--steel);
+  }
+
+  :global(.section--dark) .label {
+    color: #a9a59d;
+  }
+
+  .num {
+    color: var(--oxide);
+  }
+
+  :global(.section--dark) .num {
+    color: var(--oxide-light);
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    max-width: 16ch;
+  }
+
+  h2 :global(em) {
+    font-style: italic;
+  }
+</style>
