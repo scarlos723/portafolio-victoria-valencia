@@ -28,9 +28,58 @@ const enlaces = [
         }
       </ul>
     </nav>
-    <a href="#contacto" class="btn btn--solid cta">Contacto</a>
+    <div class="tools">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a modo oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <a href="#contacto" class="btn btn--solid cta">Contacto</a>
+    </div>
   </div>
 </header>
+
+<script>
+  const raiz = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const temaActual = () => raiz.dataset.theme ?? (sistemaOscuro.matches ? 'dark' : 'light');
+
+  const actualizarBoton = () => {
+    boton?.setAttribute('aria-label', temaActual() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  };
+
+  const aplicarTema = (tema: string) => {
+    raiz.dataset.theme = tema;
+    try {
+      localStorage.setItem('tema', tema);
+    } catch {}
+    actualizarBoton();
+  };
+
+  // Fundido suave entre temas: View Transitions si existe; si no, transición de colores.
+  boton?.addEventListener('click', () => {
+    const nuevo = temaActual() === 'dark' ? 'light' : 'dark';
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      aplicarTema(nuevo);
+    } else if (document.startViewTransition) {
+      document.startViewTransition(() => aplicarTema(nuevo));
+    } else {
+      raiz.classList.add('cambiando-tema');
+      aplicarTema(nuevo);
+      window.setTimeout(() => raiz.classList.remove('cambiando-tema'), 700);
+    }
+  });
+
+  sistemaOscuro.addEventListener('change', actualizarBoton);
+  actualizarBoton();
+</script>
 
 <style>
   .site-header {
@@ -80,6 +129,55 @@ const enlaces = [
 
   nav a:hover {
     color: var(--ink);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--ink);
+    color: var(--oxide);
+  }
+
+  /* Muestra la luna en claro y el sol en oscuro */
+  .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .icon-sun {
+      display: block;
+    }
+
+    :global(:root:not([data-theme='light'])) .icon-moon {
+      display: none;
+    }
   }
 
   .cta {

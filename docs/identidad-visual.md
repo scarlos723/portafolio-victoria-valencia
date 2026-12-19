@@ -36,6 +36,29 @@ El sitio debe sentirse como un **manifiesto de carga diseñado por una editora d
 
 Regla: **un solo acento**, usado con moderación (cifras clave, detalles, enlaces). Nunca `--oxide` como texto sobre `--ink`.
 
+Tokens adicionales: `--sheet` (fondo de la hoja de tarifa) y la familia `--inverse-*` (`bg`, `fg`, `soft`, `muted`, `line`, `accent`) para las secciones invertidas (Resultados, Contacto) y las cabeceras de fichas. **No escribir colores hexadecimales en los componentes**: usar siempre tokens para que ambos temas funcionen.
+
+## Modo oscuro
+
+El sitio sigue la preferencia del sistema (`prefers-color-scheme`) y el botón sol/luna del header permite forzar claro u oscuro; la elección se guarda en `localStorage` (`tema`) y se aplica antes de pintar (script inline en `Layout.astro`). Se define en `src/styles/global.css` con dos bloques idénticos: `@media (prefers-color-scheme: dark) :root:not([data-theme='light'])` y `:root[data-theme='dark']`.
+
+El cambio de tema es un fundido de 0.6 s con la View Transitions API; en navegadores sin soporte, los colores transicionan con la clase temporal `.cambiando-tema`. Con `prefers-reduced-motion` el cambio es instantáneo.
+
+Concepto: «loft de noche» — carbón cálido en lugar de negro puro, texto marfil, el óxido se aclara para mantener contraste. Las secciones invertidas pasan a un negro más profundo que el fondo.
+
+| Token | Claro | Oscuro |
+| --- | --- | --- |
+| `--paper` (fondo) | `#F3F0EA` | `#171614` |
+| `--ink` (texto) | `#141414` | `#ECE8E1` |
+| `--concrete` | `#E4E0D8` | `#201F1C` |
+| `--line` | `#CFCAC0` | `#36342F` |
+| `--steel` | `#5F5E5A` | `#A29E96` |
+| `--oxide` | `#A4471F` | `#D9774A` |
+| `--sheet` | `#FBFAF7` | `#1D1C1A` |
+| `--inverse-bg` | `#141414` | `#0C0C0B` |
+
+Todas las combinaciones de texto cumplen WCAG AA en ambos temas.
+
 ## Tipografía
 
 | Rol | Fuente | Notas |

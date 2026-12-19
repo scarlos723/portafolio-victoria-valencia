@@ -5,13 +5,25 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
-  --ink: #141414;
-  --paper: #f3f0ea;
-  --concrete: #e4e0d8;
+  color-scheme: light;
+
+  /* Tema claro (por defecto) */
+  --ink: #141414; /* texto principal y bordes fuertes */
+  --paper: #f3f0ea; /* fondo de página */
+  --concrete: #e4e0d8; /* superficies secundarias */
   --line: #cfcac0;
-  --steel: #5f5e5a;
-  --oxide: #a4471f;
+  --steel: #5f5e5a; /* texto secundario */
+  --oxide: #a4471f; /* acento */
   --oxide-light: #d9774a;
+  --sheet: #fbfaf7; /* hoja de tarifa */
+
+  /* Secciones invertidas (Resultados, Contacto, cabeceras de fichas) */
+  --inverse-bg: #141414;
+  --inverse-fg: #f3f0ea;
+  --inverse-soft: #c9c5bd;
+  --inverse-muted: #a9a59d;
+  --inverse-line: #3a3936;
+  --inverse-accent: #d9774a;
 
   --font-display: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', Georgia, serif;
   --font-body: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -31,6 +43,46 @@
   --header-h: 68px;
   --container: 1240px;
   --gutter: clamp(16px, 4vw, 40px);
+}
+
+/* Tema oscuro: sigue al sistema salvo que el usuario elija claro, o se fuerza
+   con data-theme="dark" (ver botón en Header.astro). Mantener ambos bloques iguales. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ink: #ece8e1;
+    --paper: #171614;
+    --concrete: #201f1c;
+    --line: #36342f;
+    --steel: #a29e96;
+    --oxide: #d9774a;
+    --oxide-light: #e48c62;
+    --sheet: #1d1c1a;
+    --inverse-bg: #0c0c0b;
+    --inverse-fg: #ece8e1;
+    --inverse-soft: #c9c5bd;
+    --inverse-muted: #9d998f;
+    --inverse-line: #2c2a26;
+    --inverse-accent: #e48c62;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #ece8e1;
+  --paper: #171614;
+  --concrete: #201f1c;
+  --line: #36342f;
+  --steel: #a29e96;
+  --oxide: #d9774a;
+  --oxide-light: #e48c62;
+  --sheet: #1d1c1a;
+  --inverse-bg: #0c0c0b;
+  --inverse-fg: #ece8e1;
+  --inverse-soft: #c9c5bd;
+  --inverse-muted: #9d998f;
+  --inverse-line: #2c2a26;
+  --inverse-accent: #e48c62;
 }
 
 *,
@@ -104,8 +156,8 @@ a {
 }
 
 .section--dark {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
   border-top: none;
 }
 
@@ -148,6 +200,24 @@ a {
 .btn--ghost:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Cambio de tema (ver Header.astro) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cambiando-tema,
+.cambiando-tema *,
+.cambiando-tema *::before,
+.cambiando-tema *::after {
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease,
+    border-color 0.6s ease,
+    box-shadow 0.6s ease !important;
 }
 
 /* Scroll por secciones: en pantallas grandes cada sección ocupa al menos una

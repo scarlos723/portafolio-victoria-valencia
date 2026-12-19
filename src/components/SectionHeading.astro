@@ -31,7 +31,7 @@ const { numero, etiqueta, titulo, id } = Astro.props;
   }
 
   :global(.section--dark) .label {
-    color: #a9a59d;
+    color: var(--inverse-muted);
   }
 
   .num {
@@ -39,7 +39,7 @@ const { numero, etiqueta, titulo, id } = Astro.props;
   }
 
   :global(.section--dark) .num {
-    color: var(--oxide-light);
+    color: var(--inverse-accent);
   }
 
   h2 {

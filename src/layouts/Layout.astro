@@ -17,7 +17,8 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#141414" />
+    <meta name="theme-color" content="#f3f0ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -26,6 +27,11 @@ const { title, description } = Astro.props;
     <meta property="og:locale" content="es_CO" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Aplica el tema elegido antes de pintar para evitar un destello.
+      try {
+        const tema = localStorage.getItem('tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch {}
     </script>
   </head>
   <body>

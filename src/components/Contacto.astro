@@ -43,12 +43,12 @@ const anio = new Date().getFullYear();
   }
 
   .label {
-    color: #a9a59d;
+    color: var(--inverse-muted);
     margin-bottom: var(--s-4);
   }
 
   .num {
-    color: var(--oxide-light);
+    color: var(--inverse-accent);
   }
 
   h2 {
@@ -60,11 +60,11 @@ const anio = new Date().getFullYear();
 
   h2 em {
     font-style: italic;
-    color: var(--oxide-light);
+    color: var(--inverse-accent);
   }
 
   .sub {
-    color: #c9c5bd;
+    color: var(--inverse-soft);
     max-width: 46ch;
     margin-top: var(--s-5);
     font-size: 1.125rem;
@@ -78,19 +78,19 @@ const anio = new Date().getFullYear();
   }
 
   .btn--light {
-    background: var(--paper);
-    color: var(--ink);
-    border-color: var(--paper);
+    background: var(--inverse-fg);
+    color: var(--inverse-bg);
+    border-color: var(--inverse-fg);
   }
 
   .btn--light:hover {
-    background: var(--oxide-light);
-    border-color: var(--oxide-light);
+    background: var(--inverse-accent);
+    border-color: var(--inverse-accent);
   }
 
   .btn--outline:hover {
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--inverse-fg);
+    color: var(--inverse-bg);
   }
 
   .datos {
@@ -99,11 +99,11 @@ const anio = new Date().getFullYear();
     gap: var(--s-4);
     margin: var(--s-7) 0 0;
     padding-top: var(--s-4);
-    border-top: 1px solid #3a3936;
+    border-top: 1px solid var(--inverse-line);
   }
 
   dt {
-    color: #a9a59d;
+    color: var(--inverse-muted);
     font-size: 0.6875rem;
     margin-bottom: var(--s-1);
   }
@@ -120,7 +120,7 @@ const anio = new Date().getFullYear();
     gap: var(--s-3);
     margin-top: var(--s-7);
     padding-top: var(--s-4);
-    border-top: 1px solid #3a3936;
-    color: #a9a59d;
+    border-top: 1px solid var(--inverse-line);
+    color: var(--inverse-muted);
   }
 </style>
