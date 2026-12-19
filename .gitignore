@@ -41,11 +41,9 @@ compose.override.yaml
 docker-compose.override.yml
 
 # ── Editores ───────────────────────────────────────────────
-# .vscode/ y .claude/ se versionan siempre (config compartida del proyecto)
-!.vscode/
-!.claude/
-# Anula la exclusión del gitignore global (~/.config/git/ignore)
-!.claude/settings.local.json
+# Configuración local de editores y herramientas: no se versiona
+.vscode/
+.claude/
 .idea/
 *.swp
 *.swo
