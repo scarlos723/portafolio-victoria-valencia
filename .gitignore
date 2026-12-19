@@ -41,17 +41,15 @@ compose.override.yaml
 docker-compose.override.yml
 
 # ── Editores ───────────────────────────────────────────────
-# VS Code: se comparten solo las recomendaciones y la config de depuración
-.vscode/*
-!.vscode/extensions.json
-!.vscode/launch.json
+# .vscode/ y .claude/ se versionan siempre (config compartida del proyecto)
+!.vscode/
+!.claude/
+# Anula la exclusión del gitignore global (~/.config/git/ignore)
+!.claude/settings.local.json
 .idea/
 *.swp
 *.swo
 *~
-
-# ── Claude Code: la config local es personal ───────────────
-.claude/settings.local.json
 
 # ── Sistema operativo ──────────────────────────────────────
 .DS_Store
