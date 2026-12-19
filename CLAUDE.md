@@ -51,3 +51,8 @@ Los valores entre `[corchetes]` o `XX` en `src/data/perfil.ts` son marcadores de
 - Usar `astro:assets` (`<Image />`) para imágenes optimizadas.
 - Cuidar accesibilidad (texto alternativo, contraste, HTML semántico) y SEO básico (title, description, Open Graph) en cada página.
 - Verificar con `docker compose --profile prod build prod` antes de hacer commit.
+
+## Git
+
+- Mantener siempre un `.gitignore` robusto (build, dependencias, entornos con `!.env.example`, logs, tests, despliegue, editores, SO, temporales).
+- **Las carpetas `.vscode/` y `.claude/` siempre se ignoran**: no se versionan nunca.
